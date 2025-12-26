@@ -16,7 +16,12 @@ class ProductController extends AbstractController
         $form = $this->createForm(AddToCartType::class);
         $form->handleRequest($request);
 
-      
+      if ($form->isSubmitted() && $form->isValid()) {
+    $data = $form->getData();
+    $quantity = $data['quantity'];
+    $color = $data['color'];
+    // Logique pour ajouter le produit au panier
+}
 
         return $this->render('product/show.html.twig', [
             'form' => $form->createView(),
